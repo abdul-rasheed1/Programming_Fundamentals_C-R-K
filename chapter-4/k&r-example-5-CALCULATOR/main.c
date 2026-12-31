@@ -10,6 +10,7 @@ TO IMPROVE ORGANIZATION*/
 #include "calc.h"
 
 double variables[26];
+double last;
 
 int main(){
     
@@ -46,6 +47,9 @@ int main(){
                 }
                 else if(strcmp(tok, "exp") == 0){
                     push(exp(pop()));
+                }
+                else if(strcmp(tok, "ans") == 0){
+                    push(last);
                 }
                 else if(islower(tok[0]) && (tok[1] == '\0')){
                     push(variables[tok[0] - 'a']);
@@ -85,7 +89,8 @@ int main(){
             
             case '\n':
                 if(!pstate){
-                printf("%.3f\n", pop());
+                last = pop();
+                printf("%.3f\n", last);
                 }
                 else{
                     pstate = 0;
