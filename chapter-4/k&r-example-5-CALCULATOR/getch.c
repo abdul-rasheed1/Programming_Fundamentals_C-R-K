@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #define MAXBUF 40
 
 
@@ -19,4 +20,11 @@ void ungetch(int l){
     else{
         printf("error: too many characters\n");
     }
+}
+
+void ungets(char s[]){
+    for(int j = strlen(s) - 1; j >= 0; j-- ){
+        ungetch(s[j]);
+    }
+
 }

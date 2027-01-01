@@ -21,7 +21,8 @@ int main(){
   
     //getop(tok);
    // printf("%s\n", tok);
-    
+    // ungets("3 4 +");
+
     while((type = getop(tok)) != EOF){
         
        if (type == 'P' || type == 'D'){
@@ -34,13 +35,6 @@ int main(){
                 if(strcmp(tok,"sin") == 0){
                     push(sin(pop()));
                 }
-               /* else if(strcmp(tok,"cos") == 0){
-                    push(cos(pop()));
-                }
-                else if(strcmp(tok,"tan") == 0){
-                    push(tan(pop()));
-                }
-                */
                 else if(strcmp(tok,"pow") == 0){
                     op2 = pop();
                     push(pow(pop(), op2));
@@ -122,15 +116,14 @@ int main(){
                 else{
                     pop();
                 }
-                /*for(int j = 0; j < 26;){
-                        printf("%f\n", variables[j++]);
-                }*/
+               
                 break;
                 
             default:
                 printf("Error: unknown command %s\n", tok);
                 break;
-        }
+        } 
+
     }
     
     return 0;

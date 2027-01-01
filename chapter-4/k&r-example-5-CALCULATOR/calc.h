@@ -7,6 +7,7 @@ void top(void);
 void dup(void);
 void swap(void);
 void clear(void);
+void ungets(char s[]);
 
 #define MAXOP 15
 
